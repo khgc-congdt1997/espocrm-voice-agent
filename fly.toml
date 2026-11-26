@@ -1,0 +1,23 @@
+# fly launch --no-deploy --copy-config  (pick a unique app name), then:
+# fly secrets set OPENAI_API_KEY=sk-... DEMO_ACCESS_KEY=some-long-random-string
+# fly deploy
+app = "espocrm-voice-guide"
+primary_region = "iad"   # close to demo.us.espocrm.com and the OpenAI API
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "off"   # keep it warm for reviewers (no cold start)
+  auto_start_machines = true
+  min_machines_running = 1
+  [[http_service.checks]]
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

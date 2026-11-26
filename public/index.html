@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EspoCRM voice guide</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1120; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #stage { position: fixed; left: 0; top: 0; bottom: 0; right: 380px; display: flex; flex-direction: column; }
+  #topbar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  #topbar b { font-size: 14px; }
+  #topbar .hint { color: #94a3b8; }
+  #topbar .live { margin-left: auto; color: #94a3b8; display: flex; gap: 6px; align-items: center; }
+  #topbar .live i { width: 8px; height: 8px; border-radius: 50%; background: #475569; display: inline-block; }
+  #topbar .live.on i { background: #ef4444; }
+  #viewwrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px; min-height: 0; }
+  #screen { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.4); outline: none; cursor: default; }
+  #screen:focus { box-shadow: 0 0 0 2px #6366f1, 0 10px 40px rgba(0,0,0,.4); }
+  #cover { position: fixed; left: 0; top: 0; bottom: 0; right: 380px; display: flex; align-items: center; justify-content: center; background: rgba(11,17,32,.92); z-index: 5; }
+  .card { max-width: 560px; background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 28px 30px; line-height: 1.5; }
+  .card h1 { margin: 0 0 6px; font-size: 22px; }
+  .card p { color: #cbd5e1; margin: 8px 0; font-size: 14px; }
+  .card ul { margin: 8px 0 18px; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+  .card li { margin: 4px 0; }
+  .card em { color: #a5b4fc; font-style: normal; }
+  .card button { background: #6366f1; color: white; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .card button:disabled { opacity: .5; cursor: default; }
+  .card .small { font-size: 12px; color: #64748b; }
+  #phase { margin-top: 14px; color: #fbbf24; font-size: 14px; min-height: 20px; }
+  @media (max-width: 900px) { #stage, #cover { right: 0; bottom: 45vh; } }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="topbar">
+      <b>EspoCRM voice guide</b>
+      <span class="hint">Talk to the guide, or type in the panel. You can also click and type in the CRM yourself.</span>
+      <span class="live" id="live"><i></i><span>offline</span></span>
+    </div>
+    <div id="viewwrap"><canvas id="screen" tabindex="0" width="1440" height="900"></canvas></div>
+  </div>
+
+  <div id="cover">
+    <div class="card">
+      <h1>Voice-guided EspoCRM</h1>
+      <p>A voice agent operates the <a href="https://demo.us.espocrm.com/" target="_blank" style="color:#a5b4fc">EspoCRM public demo</a> live while it talks you through <b>creating a contact</b>. The CRM runs in a browser on the server; you see it here.</p>
+      <ul>
+        <li>Say <em>"Show me how to add a contact."</em></li>
+        <li>Give details: <em>"Jane Cooper, jane at stratabiz dot com, she works at Stratabiz."</em></li>
+        <li>Interrupt it before it saves: <em>"Wait, it's Jayne with a y."</em></li>
+        <li>Ask mid-way: <em>"What's the Accounts field for?"</em></li>
+        <li>Then confirm, and open the saved record on screen.</li>
+      </ul>
+      <p class="small">Headphones work best. Your browser will ask for microphone access. Chrome or Edge recommended.</p>
+      <button id="start">Start the demo</button>
+      <div id="phase"></div>
+    </div>
+  </div>
+
+  <script>window.__agentOverlayOptions = { dock: 'right', sendReady: false };</script>
+  <script src="/overlay.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

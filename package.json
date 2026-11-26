@@ -1,0 +1,35 @@
+{
+  "name": "espocrm-voice-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-driven agent that guides a user through creating a Contact in EspoCRM, operating the real web UI with Playwright.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "serve": "tsx src/server.ts",
+    "share": "tsx src/tools/share.ts",
+    "trace": "tsx src/tools/trace-view.ts",
+    "typecheck": "tsc --noEmit",
+    "test:driver": "tsx test/driver.test.ts",
+    "test:e2e": "tsx test/e2e.test.ts",
+    "test:e2e:anthropic": "LLM_PROVIDER=anthropic tsx test/e2e.test.ts",
+    "test:vad": "tsx test/vad.test.ts",
+    "test": "npm run typecheck && npm run test:driver && npm run test:vad && npm run test:e2e && npm run test:e2e:anthropic && npm run test:e2e:free && npm run test:web",
+    "postinstall": "playwright install chromium || echo 'Could not install bundled Chromium; set BROWSER_CHANNEL=chrome to use installed Google Chrome.'",
+    "test:web": "tsx test/web.test.ts",
+    "test:e2e:free": "E2E_STACK=free tsx test/e2e.test.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
